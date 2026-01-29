@@ -51,6 +51,7 @@ import { TreeView } from "../views/TreeView.ts";
 import { VariablesViewLive } from "../views/VariablesView.ts";
 import { CellMetadataBindingsLive } from "./CellMetadataBindings.ts";
 import { CellStatusBarProviderLive } from "./CellStatusBarProvider.ts";
+import { ChatParticipantLive } from "./ChatParticipant.ts";
 import { MarimoCodeLensProviderLive } from "./MarimoCodeLensProvider.ts";
 import { MarimoFileDetectorLive } from "./MarimoFileDetector.ts";
 import { RegisterCommandsLive } from "./RegisterCommands.ts";
@@ -74,6 +75,7 @@ const MainLive = Layer.empty
     Layer.merge(CellStatusBarProviderLive),
     Layer.merge(CellMetadataBindingsLive),
     Layer.merge(ReloadOnConfigChangeLive),
+    Layer.merge(ChatParticipantLive),
   )
   .pipe(
     Layer.provideMerge(Api.Default),
@@ -127,7 +129,7 @@ export function makeActivate(
 ) => Promise<vscode.Disposable & MarimoApi> {
   return (context) =>
     pipe(
-      Effect.gen(function* () {
+      Effect.gen(function*() {
         // Create a scope and build layers with it. Layer.buildWithScope completes
         // once all layer initialization finishes (commands registered, serializer
         // registered, notification streams set up). The LSP client will start lazily
